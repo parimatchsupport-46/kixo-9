@@ -1924,3 +1924,4 @@ document.querySelectorAll("[data-update-filter]").forEach((btn) => {
 
 if (updatesBackBtn) updatesBackBtn.addEventListener("click", openList);
 if (updateDetailBackBtn) updateDetailBackBtn.addEventListener("click", openUpdatesView);
+startUpdatesWatch();
