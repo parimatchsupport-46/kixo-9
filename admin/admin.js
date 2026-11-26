@@ -1749,7 +1749,11 @@ let currentUpdateId = null;
 let updatesUnsub = null;
 
 function startUpdatesWatch() {
-  if (updatesUnsub || !window.__updateAdmin) return;
+  if (updatesUnsub) return;
+  if (!window.__updateAdmin) {
+    setTimeout(startUpdatesWatch, 200);
+    return;
+  }
   updatesUnsub = window.__updateAdmin.watchUpdates(
     (items) => {
       updateItems = items || [];
