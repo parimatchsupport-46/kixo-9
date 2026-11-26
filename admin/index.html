@@ -273,14 +273,10 @@
         </div>
       </div>
 
-      <div class="filters">
-        <div class="filter-group">
-          <div class="filter-row">
-            <button type="button" class="filter-btn active" data-update-filter="all">All</button>
-            <button type="button" class="filter-btn" data-update-filter="Account Info Update">Account Info</button>
-            <button type="button" class="filter-btn" data-update-filter="Documents Update">Documents</button>
-          </div>
-        </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-chip active" data-update-filter="all">All</button>
+        <button type="button" class="filter-chip" data-update-filter="Account Info Update">Account Info</button>
+        <button type="button" class="filter-chip" data-update-filter="Documents Update">Documents</button>
       </div>
 
       <div class="inline-error" id="updatesError" role="alert"></div>
@@ -370,5 +366,5 @@
   <script src="admin-pwa.js"></script>
 
   <script type="module" src="admin-firebase.js"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a60aaac1f929a7da',t:'MTc5NTcxNDcwOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60aaac1f929a7da',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
