@@ -1791,3 +1791,55 @@ select:focus-visible {
     right: 8px;
   }
 }
+
+/* ---------- Mobile & Desktop Responsive Enhancements ---------- */
+html, body {
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1120px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .complaint-row {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .row-title,
+  .row-meta,
+  .detail-row strong {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .detail-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
