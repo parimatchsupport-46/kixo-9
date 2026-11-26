@@ -33,19 +33,123 @@
     </nav>
   </div>
 
-  <main class="container">
+  <main class="container" id="choiceView">
     <a class="back-btn" href="../index.html">&#8592; Back to Home</a>
 
-    <section class="request-card">
-      <div class="request-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-      </div>
+    <div class="section-head">
       <h1>Other Request</h1>
-      <p>This section is ready. More options will be added here soon.</p>
+      <p>Choose the update option you need.</p>
+    </div>
+
+    <div class="option-grid">
+      <button type="button" class="option-card" id="chooseAccountInfo">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path></svg>
+        </div>
+        <div class="option-copy">
+          <h2>Account Info Update</h2>
+          <p>Update your username, mobile number, password, or email ID.</p>
+        </div>
+        <span class="option-arrow">&#8594;</span>
+      </button>
+
+      <button type="button" class="option-card" id="chooseDocuments">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </div>
+        <div class="option-copy">
+          <h2>Documents Update</h2>
+          <p>Submit your mobile number, email ID, and up to 5 document images.</p>
+        </div>
+        <span class="option-arrow">&#8594;</span>
+      </button>
+    </div>
+  </main>
+
+  <main class="container" id="accountInfoView" style="display: none;">
+    <button type="button" class="back-btn" id="accountBackBtn">&#8592; Back</button>
+
+    <section class="form-card">
+      <h1>Account Info Update</h1>
+      <p class="subtitle">Fill in your details below to submit an account info update request.</p>
+
+      <form id="accountInfoForm" novalidate>
+        <div class="form-group">
+          <label for="accUsername">Enter User Name</label>
+          <input type="text" id="accUsername" placeholder="Enter your username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="accMobile">Mobile Number</label>
+          <input type="tel" id="accMobile" placeholder="10-digit mobile number" maxlength="10" required />
+        </div>
+
+        <div class="form-group">
+          <label for="accPassword">Password</label>
+          <input type="password" id="accPassword" placeholder="Enter your password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="accEmail">Email ID</label>
+          <input type="email" id="accEmail" placeholder="example@email.com" required />
+        </div>
+
+        <div class="form-error" id="accFormError" role="alert"></div>
+        <button type="submit" class="submit-btn" id="accSubmitBtn">Submit Request</button>
+      </form>
     </section>
   </main>
 
+  <main class="container" id="documentsView" style="display: none;">
+    <button type="button" class="back-btn" id="docBackBtn">&#8592; Back</button>
+
+    <section class="form-card">
+      <h1>Documents Update</h1>
+      <p class="subtitle">Enter your mobile number, email ID, and upload up to 5 document images.</p>
+
+      <form id="documentsForm" novalidate>
+        <div class="form-group">
+          <label for="docMobile">Enter Mobile Number</label>
+          <input type="tel" id="docMobile" placeholder="10-digit mobile number" maxlength="10" required />
+        </div>
+
+        <div class="form-group">
+          <label for="docEmail">Email ID</label>
+          <input type="email" id="docEmail" placeholder="example@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="docImages">Upload Image <span class="hint">(Up to 5 images)</span></label>
+          <div class="upload-box" id="docUploadBox">
+            <input type="file" id="docImages" accept="image/*" multiple />
+            <div class="upload-content">
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+              <span class="upload-text" id="docUploadText">Select up to 5 images</span>
+              <span class="upload-action" id="docUploadAction">Choose</span>
+            </div>
+          </div>
+          <div class="image-list" id="docImageList"></div>
+        </div>
+
+        <div class="form-error" id="docFormError" role="alert"></div>
+        <button type="submit" class="submit-btn" id="docSubmitBtn">Submit Request</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup">
+      <div class="popup-icon">&#10003;</div>
+      <h2>Request Sent</h2>
+      <p>Your update request has been submitted successfully.</p>
+      <button type="button" id="closePopup">OK</button>
+    </div>
+  </div>
+
   <script src="other-request.js"></script>
+  <script type="module" src="other-request-firebase.js"></script>
   <script type="module" src="../visitor-tracker.js"></script>
 </body>
 </html>

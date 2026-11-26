@@ -160,6 +160,28 @@ try {
     },
   };
 
+  window.__updateAdmin = {
+    watchUpdates(onList, onError) {
+      return onSnapshot(
+        collection(db, "updates"),
+        (snap) => {
+          const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          onList(items);
+        },
+        (err) => {
+          if (onError) onError("Could not load updates: " + (err && err.message ? err.message : err));
+        }
+      );
+    },
+    updateStatus(id, status) {
+      return updateDoc(doc(db, "updates", id), { status });
+    },
+    deleteUpdate(id) {
+      return deleteDoc(doc(db, "updates", id));
+    },
+  };
+
   startChatsWatch();
   startVisitorsWatch();
 } catch (err) {

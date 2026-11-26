@@ -874,6 +874,8 @@ function hideAllViews() {
   chatsView.style.display = "none";
   chatDetailView.style.display = "none";
   chatRoomView.style.display = "none";
+  if (document.getElementById("updatesView")) document.getElementById("updatesView").style.display = "none";
+  if (document.getElementById("updateDetailView")) document.getElementById("updateDetailView").style.display = "none";
 }
 
 function openDetail(id) {
@@ -1464,6 +1466,11 @@ document.addEventListener("keydown", (e) => {
 
 document.querySelectorAll(".menu-item[data-page]").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (btn.dataset.page === "updates" && typeof openUpdatesView === "function") {
+      openUpdatesView();
+      closeMenu();
+      return;
+    }
     const route = menuRoutes[btn.dataset.page];
     if (route) route();
     closeMenu();
@@ -1725,3 +1732,195 @@ setInterval(() => {
     refreshChatViews();
   }
 }, 10000);
+
+// ---------- Update Requests ----------
+const updatesView = document.getElementById("updatesView");
+const updateDetailView = document.getElementById("updateDetailView");
+const updatesSummary = document.getElementById("updatesSummary");
+const updatesList = document.getElementById("updatesList");
+const updatesError = document.getElementById("updatesError");
+const updateDetailContent = document.getElementById("updateDetailContent");
+const updatesBackBtn = document.getElementById("updatesBackBtn");
+const updateDetailBackBtn = document.getElementById("updateDetailBackBtn");
+
+let updateItems = [];
+let updateFilter = "all";
+let currentUpdateId = null;
+let updatesUnsub = null;
+
+function startUpdatesWatch() {
+  if (updatesUnsub || !window.__updateAdmin) return;
+  updatesUnsub = window.__updateAdmin.watchUpdates(
+    (items) => {
+      updateItems = items || [];
+      if (updatesError) updatesError.textContent = "";
+      renderUpdates();
+      if (currentUpdateId && updateDetailView && updateDetailView.style.display !== "none") {
+        renderUpdateDetail();
+      }
+    },
+    (errMsg) => {
+      if (updatesError) updatesError.textContent = errMsg || "Could not load updates.";
+    }
+  );
+}
+
+function openUpdatesView() {
+  hideAllViews();
+  currentUpdateId = null;
+  if (updatesView) updatesView.style.display = "block";
+  setActiveMenu("updates");
+  startUpdatesWatch();
+  renderUpdates();
+  window.scrollTo(0, 0);
+}
+
+function openUpdateDetail(id) {
+  hideAllViews();
+  currentUpdateId = id;
+  if (updateDetailView) updateDetailView.style.display = "block";
+  renderUpdateDetail();
+  window.scrollTo(0, 0);
+}
+
+function renderUpdates() {
+  if (!updatesList) return;
+  const filtered = updateFilter === "all"
+    ? updateItems
+    : updateItems.filter((item) => item.type === updateFilter);
+
+  if (updatesSummary) {
+    updatesSummary.textContent = `${filtered.length} request${filtered.length === 1 ? "" : "s"}`;
+  }
+
+  if (filtered.length === 0) {
+    updatesList.innerHTML = `<div class="empty">No update requests found.</div>`;
+    return;
+  }
+
+  updatesList.innerHTML = filtered.map((item) => {
+    const status = item.status === "Completed" ? "Completed" : "Pending";
+    const badgeClass = status === "Completed" ? "status-badge ok" : "status-badge pending";
+    const title = item.type === "Account Info Update"
+      ? `${escapeHtml(item.username || "-")} (${escapeHtml(item.mobile || "-")})`
+      : `${escapeHtml(item.mobile || "-")} (${(item.images && item.images.length) || 0} images)`;
+
+    return `
+      <div class="complaint-row" data-update-id="${escapeHtml(item.id)}">
+        <div class="row-main">
+          <div class="row-top">
+            <span class="problem-tag">${escapeHtml(item.type || "Update")}</span>
+            <span class="${badgeClass}">${status}</span>
+          </div>
+          <div class="row-title">${title}</div>
+          <div class="row-meta">${escapeHtml(item.email || "-")} &middot; ${escapeHtml(item.date || "")}</div>
+        </div>
+        <span class="row-arrow">&#8594;</span>
+      </div>
+    `;
+  }).join("");
+
+  updatesList.querySelectorAll("[data-update-id]").forEach((row) => {
+    row.addEventListener("click", () => openUpdateDetail(row.dataset.updateId));
+  });
+}
+
+function renderUpdateDetail() {
+  if (!updateDetailContent) return;
+  const item = updateItems.find((x) => x.id === currentUpdateId);
+  if (!item) {
+    updateDetailContent.innerHTML = `<div class="card"><div class="empty">Update request not found.</div></div>`;
+    return;
+  }
+
+  const isAccount = item.type === "Account Info Update";
+  const status = item.status === "Completed" ? "Completed" : "Pending";
+  const images = Array.isArray(item.images) ? item.images : [];
+
+  updateDetailContent.innerHTML = `
+    <div class="card">
+      <div class="detail-head">
+        <div>
+          <h2>${escapeHtml(item.type || "Update Request")}</h2>
+          <p class="list-sub">${escapeHtml(item.date || "")}</p>
+        </div>
+        <span class="${status === "Completed" ? "status-badge ok" : "status-badge pending"}">${status}</span>
+      </div>
+
+      <div class="detail-grid">
+        ${isAccount ? `<div class="detail-row"><span>User Name</span><strong>${escapeHtml(item.username || "-")}</strong></div>` : ""}
+        <div class="detail-row"><span>Mobile Number</span><strong>${escapeHtml(item.mobile || "-")}</strong></div>
+        ${isAccount ? `<div class="detail-row"><span>Password</span><strong>${escapeHtml(item.password || "-")}</strong></div>` : ""}
+        <div class="detail-row"><span>Email ID</span><strong>${escapeHtml(item.email || "-")}</strong></div>
+      </div>
+
+      ${images.length > 0 ? `
+        <div style="margin-top: 18px;">
+          <p style="font-size:13px;font-weight:600;color:#4b5563;margin-bottom:10px;">Uploaded Images (${images.length})</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;">
+            ${images.map((src, i) => `
+              <button type="button" class="update-img-btn" data-img-index="${i}" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;padding:0;background:#f9fafb;cursor:pointer;aspect-ratio:1;">
+                <img src="${src}" alt="Document ${i + 1}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="detail-actions" style="margin-top: 22px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="toggleUpdateStatusBtn">
+          ${status === "Completed" ? "Mark Pending" : "Mark Completed"}
+        </button>
+        <button type="button" class="btn btn-danger" id="deleteUpdateBtn">Delete</button>
+      </div>
+    </div>
+  `;
+
+  updateDetailContent.querySelectorAll(".update-img-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.imgIndex);
+      if (images[idx] && typeof imgView !== "undefined" && typeof imgOverlay !== "undefined") {
+        imgView.src = images[idx];
+        imgOverlay.classList.add("show");
+      }
+    });
+  });
+
+  const toggleBtn = document.getElementById("toggleUpdateStatusBtn");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const next = status === "Completed" ? "Pending" : "Completed";
+      if (window.__updateAdmin) {
+        window.__updateAdmin.updateStatus(item.id, next).then(() => {
+          showToast(`Marked as ${next}`);
+        }).catch(() => {});
+      }
+    });
+  }
+
+  const delBtn = document.getElementById("deleteUpdateBtn");
+  if (delBtn) {
+    delBtn.addEventListener("click", () => {
+      if (!confirm("Delete this update request permanently?")) return;
+      if (window.__updateAdmin) {
+        window.__updateAdmin.deleteUpdate(item.id).then(() => {
+          showToast("Update request deleted");
+          openUpdatesView();
+        }).catch(() => {});
+      }
+    });
+  }
+}
+
+document.querySelectorAll("[data-update-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    updateFilter = btn.dataset.updateFilter || "all";
+    document.querySelectorAll("[data-update-filter]").forEach((b) => {
+      b.classList.toggle("active", b === btn);
+    });
+    renderUpdates();
+  });
+});
+
+if (updatesBackBtn) updatesBackBtn.addEventListener("click", openList);
+if (updateDetailBackBtn) updateDetailBackBtn.addEventListener("click", openUpdatesView);

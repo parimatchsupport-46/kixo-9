@@ -52,6 +52,11 @@
         <span>Visitors</span>
       </button>
 
+      <button type="button" class="menu-item" data-page="updates">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        <span>Update</span>
+      </button>
+
       <button type="button" class="menu-item" data-page="settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.33.43.57.79.66H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
         <span>Settings</span>
@@ -257,6 +262,37 @@
     </div>
 
     <button type="button" class="back-btn" id="settingsBackBtn">&#8592; All Complaints</button>
+  </main>
+
+  <main class="container" id="updatesView" style="display: none;">
+    <div class="card">
+      <div class="list-head">
+        <div>
+          <h2>Update Requests</h2>
+          <p class="list-sub" id="updatesSummary">Loading update requests...</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <div class="filter-row">
+            <button type="button" class="filter-btn active" data-update-filter="all">All</button>
+            <button type="button" class="filter-btn" data-update-filter="Account Info Update">Account Info</button>
+            <button type="button" class="filter-btn" data-update-filter="Documents Update">Documents</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-error" id="updatesError" role="alert"></div>
+      <div id="updatesList"><p class="loading">Loading update requests...</p></div>
+    </div>
+
+    <button type="button" class="back-btn" id="updatesBackBtn">&#8592; All Complaints</button>
+  </main>
+
+  <main class="container" id="updateDetailView" style="display: none;">
+    <button type="button" class="back-btn" id="updateDetailBackBtn">&#8592; Update Requests</button>
+    <div id="updateDetailContent"></div>
   </main>
 
   <main class="container" id="chatsView" style="display: none;">
