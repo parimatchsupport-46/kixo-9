@@ -1806,18 +1806,18 @@ function renderUpdates() {
     const status = item.status === "Completed" ? "Completed" : "Pending";
     const badgeClass = status === "Completed" ? "status-badge ok" : "status-badge pending";
     const title = item.type === "Account Info Update"
-      ? `${escapeHtml(item.username || "-")} (${escapeHtml(item.mobile || "-")})`
-      : `${escapeHtml(item.mobile || "-")} (${(item.images && item.images.length) || 0} images)`;
+      ? `${esc(item.username || "-")} (${esc(item.mobile || "-")})`
+      : `${esc(item.mobile || "-")} (${(item.images && item.images.length) || 0} images)`;
 
     return `
-      <div class="complaint-row" data-update-id="${escapeHtml(item.id)}">
+      <div class="complaint-row" data-update-id="${esc(item.id)}">
         <div class="row-main">
           <div class="row-top">
-            <span class="problem-tag">${escapeHtml(item.type || "Update")}</span>
+            <span class="problem-tag">${esc(item.type || "Update")}</span>
             <span class="${badgeClass}">${status}</span>
           </div>
           <div class="row-title">${title}</div>
-          <div class="row-meta">${escapeHtml(item.email || "-")} &middot; ${escapeHtml(item.date || "")}</div>
+          <div class="row-meta">${esc(item.email || "-")} &middot; ${esc(item.date || "")}</div>
         </div>
         <span class="row-arrow">&#8594;</span>
       </div>
@@ -1845,17 +1845,17 @@ function renderUpdateDetail() {
     <div class="card">
       <div class="detail-head">
         <div>
-          <h2>${escapeHtml(item.type || "Update Request")}</h2>
-          <p class="list-sub">${escapeHtml(item.date || "")}</p>
+          <h2>${esc(item.type || "Update Request")}</h2>
+          <p class="list-sub">${esc(item.date || "")}</p>
         </div>
         <span class="${status === "Completed" ? "status-badge ok" : "status-badge pending"}">${status}</span>
       </div>
 
       <div class="detail-grid">
-        ${isAccount ? `<div class="detail-row"><span>User Name</span><strong>${escapeHtml(item.username || "-")}</strong></div>` : ""}
-        <div class="detail-row"><span>Mobile Number</span><strong>${escapeHtml(item.mobile || "-")}</strong></div>
-        ${isAccount ? `<div class="detail-row"><span>Password</span><strong>${escapeHtml(item.password || "-")}</strong></div>` : ""}
-        <div class="detail-row"><span>Email ID</span><strong>${escapeHtml(item.email || "-")}</strong></div>
+        ${isAccount ? `<div class="detail-row"><span>User Name</span><strong>${esc(item.username || "-")}</strong></div>` : ""}
+        <div class="detail-row"><span>Mobile Number</span><strong>${esc(item.mobile || "-")}</strong></div>
+        ${isAccount ? `<div class="detail-row"><span>Password</span><strong>${esc(item.password || "-")}</strong></div>` : ""}
+        <div class="detail-row"><span>Email ID</span><strong>${esc(item.email || "-")}</strong></div>
       </div>
 
       ${images.length > 0 ? `
