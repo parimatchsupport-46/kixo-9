@@ -1,7 +1,7 @@
 {
   "name": "KIXO 9 GAME - Admin Panel",
   "short_name": "KIXO Admin",
-  "description": "Install the KIXO 9 Admin Panel for quick access to complaints, visitors, live chats and settings.",
+  "description": "Install the KIXO 9 Admin Panel for quick access to complaints, visitors and settings.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

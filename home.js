@@ -81,11 +81,12 @@ document.querySelectorAll("[data-live-chat]").forEach((btn) => {
 
 startSettingsWatch();
 
-// Har card par tap karne se sirf usi problem ka complaint page khulega.
+// Har card par tap karne se sirf usi problem ka page khulega.
 const HELP_PAGES = {
   deposit: "deposit/index.html",
   withdrawal: "withdrawal/index.html",
   account: "account/index.html",
+  "other-request": "other-request/index.html",
 };
 
 document.getElementById("homeView").addEventListener("click", (e) => {

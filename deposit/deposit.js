@@ -3,7 +3,7 @@ const COMPLAINT_PROBLEM = "Deposit Problem";
 const UPLOAD_HINT = "Select screenshot";
 const UPLOAD_MISSING = "Screenshot required";
 const IMAGE_REQUIRED = true;
-const SUCCESS_REDIRECT_URL = "../chat-page/index.html";
+const SUCCESS_REDIRECT_URL = "../mailbox/index.html";
 
 const form = document.getElementById("complaintForm");
 const amountInput = document.getElementById("amount");

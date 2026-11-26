@@ -3,7 +3,7 @@ const COMPLAINT_PROBLEM = "Account Problem";
 const UPLOAD_HINT = "Select issue image";
 const UPLOAD_MISSING = "Issue image required";
 const IMAGE_REQUIRED = false;
-const SUCCESS_REDIRECT_URL = "../chat-page/index.html";
+const SUCCESS_REDIRECT_URL = "../mailbox/index.html";
 
 const form = document.getElementById("complaintForm");
 const writtenProblemInput = document.getElementById("writtenProblem");
