@@ -47,9 +47,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path></svg>
         </div>
         <div class="option-copy">
-          <h2>Account Info Update</h2>
-          <p>Update your username, mobile number, password, or email ID.</p>
+          <h2>Account Active</h2>
+          <p>Activate your account with mobile number, password, and email ID.</p>
         </div>
+        <span class="red-dot" id="accountActiveDot" hidden aria-label="Action required"></span>
         <span class="option-arrow">&#8594;</span>
       </button>
 
@@ -70,7 +71,7 @@
     <button type="button" class="back-btn" id="accountBackBtn">&#8592; Back</button>
 
     <section class="form-card">
-      <h1>Account Info Update</h1>
+      <h1>Account Active</h1>
 
       <form id="accountInfoForm" novalidate>
         <div class="form-group">
@@ -89,7 +90,7 @@
         </div>
 
         <div class="form-error" id="accFormError" role="alert"></div>
-        <button type="submit" class="submit-btn" id="accSubmitBtn">Submit Request</button>
+        <button type="submit" class="submit-btn" id="accSubmitBtn">Active Account</button>
       </form>
     </section>
   </main>

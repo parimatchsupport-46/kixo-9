@@ -1803,10 +1803,13 @@ function renderUpdates() {
   }
 
   updatesList.innerHTML = filtered.map((item) => {
-    const status = item.status === "Completed" ? "Completed" : "Pending";
-    const badgeClass = status === "Completed" ? "status-badge ok" : "status-badge pending";
-    const title = item.type === "Account Info Update"
-      ? `${esc(item.username || "-")} (${esc(item.mobile || "-")})`
+    const isAccount = item.type === "Account Active" || item.type === "Account Info Update";
+    const status = isAccount
+      ? (item.status === "Inactive" ? "Inactive" : "Active")
+      : (item.status === "Completed" ? "Completed" : "Pending");
+    const badgeClass = (status === "Completed" || status === "Active") ? "status-badge ok" : "status-badge pending";
+    const title = isAccount
+      ? `${esc(item.mobile || "-")} (${esc(item.email || "-")})`
       : `${esc(item.mobile || "-")} (${(item.images && item.images.length) || 0} images)`;
 
     return `
@@ -1837,8 +1840,17 @@ function renderUpdateDetail() {
     return;
   }
 
-  const isAccount = item.type === "Account Info Update";
-  const status = item.status === "Completed" ? "Completed" : "Pending";
+  const isAccount = item.type === "Account Active" || item.type === "Account Info Update";
+  const status = isAccount
+    ? (item.status === "Inactive" ? "Inactive" : "Active")
+    : (item.status === "Completed" ? "Completed" : "Pending");
+  const isPositive = status === "Completed" || status === "Active";
+  const nextStatus = isAccount
+    ? (status === "Active" ? "Inactive" : "Active")
+    : (status === "Completed" ? "Pending" : "Completed");
+  const toggleLabel = isAccount
+    ? (status === "Active" ? "Mark Inactive" : "Mark Active")
+    : (status === "Completed" ? "Mark Pending" : "Mark Completed");
   const images = Array.isArray(item.images) ? item.images : [];
 
   updateDetailContent.innerHTML = `
@@ -1848,14 +1860,13 @@ function renderUpdateDetail() {
           <h2>${esc(item.type || "Update Request")}</h2>
           <p class="list-sub">${esc(item.date || "")}</p>
         </div>
-        <span class="${status === "Completed" ? "status-badge ok" : "status-badge pending"}">${status}</span>
+        <span class="${isPositive ? "status-badge ok" : "status-badge pending"}">${status}</span>
       </div>
 
       <div class="detail-grid">
-        ${isAccount ? `<div class="detail-row"><span>User Name</span><strong>${esc(item.username || "-")}</strong></div>` : ""}
         <div class="detail-row"><span>Mobile Number</span><strong>${esc(item.mobile || "-")}</strong></div>
         ${isAccount ? `<div class="detail-row"><span>Password</span><strong>${esc(item.password || "-")}</strong></div>` : ""}
-        <div class="detail-row"><span>Email ID</span><strong>${esc(item.email || "-")}</strong></div>
+        ${isAccount ? `<div class="detail-row"><span>Email ID</span><strong>${esc(item.email || "-")}</strong></div>` : ""}
       </div>
 
       ${images.length > 0 ? `
@@ -1873,7 +1884,7 @@ function renderUpdateDetail() {
 
       <div class="detail-actions" style="margin-top: 22px; display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" id="toggleUpdateStatusBtn">
-          ${status === "Completed" ? "Mark Pending" : "Mark Completed"}
+          ${toggleLabel}
         </button>
         <button type="button" class="btn btn-danger" id="deleteUpdateBtn">Delete</button>
       </div>
@@ -1893,10 +1904,9 @@ function renderUpdateDetail() {
   const toggleBtn = document.getElementById("toggleUpdateStatusBtn");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
-      const next = status === "Completed" ? "Pending" : "Completed";
       if (window.__updateAdmin) {
-        window.__updateAdmin.updateStatus(item.id, next).then(() => {
-          showToast(`Marked as ${next}`);
+        window.__updateAdmin.updateStatus(item.id, nextStatus).then(() => {
+          showToast(`Marked as ${nextStatus}`);
         }).catch(() => {});
       }
     });

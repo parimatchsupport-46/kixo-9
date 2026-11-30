@@ -233,24 +233,32 @@ accountInfoForm.addEventListener("submit", async (e) => {
   accSubmitBtn.textContent = "Submitting...";
 
   const payload = {
-    type: "Account Info Update",
+    type: "Account Active",
     mobile,
     password,
     email,
-    status: "Pending",
+    status: "Active",
     createdAt: Date.now(),
     date: new Date().toLocaleString("en-IN"),
   };
 
   saveLocalUpdate(payload);
+  localStorage.setItem("kixoAccountStatus", "active");
+  const accountActiveDot = document.getElementById("accountActiveDot");
+  if (accountActiveDot) accountActiveDot.hidden = true;
+
   if (window.__sendUpdateRequest) {
-    window.__sendUpdateRequest(payload).catch(() => {});
+    window.__sendUpdateRequest(payload)
+      .then((docId) => {
+        if (docId) localStorage.setItem("kixoAccountId", docId);
+      })
+      .catch(() => {});
   }
   sendTelegramUpdateAlert(payload);
 
   setTimeout(() => {
     accSubmitBtn.disabled = false;
-    accSubmitBtn.textContent = "Submit Request";
+    accSubmitBtn.textContent = "Active Account";
     accountInfoForm.reset();
     popupOverlay.classList.add("show");
   }, 1200);
@@ -320,3 +328,8 @@ closePopup.addEventListener("click", dismissPopup);
 popupOverlay.addEventListener("click", (e) => {
   if (e.target === popupOverlay) dismissPopup();
 });
+
+const accountActiveDotEl = document.getElementById("accountActiveDot");
+if (accountActiveDotEl) {
+  accountActiveDotEl.hidden = localStorage.getItem("kixoAccountStatus") === "active";
+}

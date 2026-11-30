@@ -99,3 +99,43 @@ document.getElementById("homeView").addEventListener("click", (e) => {
     window.location.href = HELP_PAGES[btn.dataset.help];
   }
 });
+
+// ---------- Account Active / Inactive Indicator ----------
+const accountStatusDot = document.getElementById("accountStatusDot");
+const accountStatusText = document.getElementById("accountStatusText");
+const activateBanner = document.getElementById("activateBanner");
+const otherRequestDot = document.getElementById("otherRequestDot");
+
+function applyAccountStatus(status) {
+  const isActive = status === "active";
+  if (accountStatusDot) {
+    accountStatusDot.classList.toggle("active", isActive);
+    accountStatusDot.classList.toggle("inactive", !isActive);
+  }
+  if (accountStatusText) {
+    accountStatusText.textContent = isActive ? "Account Active" : "Account Inactive";
+  }
+  if (activateBanner) {
+    activateBanner.hidden = isActive;
+  }
+  if (otherRequestDot) {
+    otherRequestDot.hidden = isActive;
+  }
+}
+
+const savedAccountStatus = localStorage.getItem("kixoAccountStatus") === "active" ? "active" : "inactive";
+applyAccountStatus(savedAccountStatus);
+
+function startAccountStatusWatch() {
+  const docId = localStorage.getItem("kixoAccountId");
+  if (!docId) return;
+  if (window.__watchAccountStatus) {
+    window.__watchAccountStatus(docId, (status) => {
+      localStorage.setItem("kixoAccountStatus", status);
+      applyAccountStatus(status);
+    });
+  } else {
+    setTimeout(startAccountStatusWatch, 200);
+  }
+}
+startAccountStatusWatch();
