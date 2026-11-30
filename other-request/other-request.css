@@ -257,7 +257,8 @@ body {
 .form-card h1 {
   font-size: 22px;
   color: #111827;
-  margin-bottom: 6px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .subtitle {

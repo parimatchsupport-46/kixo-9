@@ -21,7 +21,6 @@ const accSubmitBtn = document.getElementById("accSubmitBtn");
 
 const documentsForm = document.getElementById("documentsForm");
 const docMobile = document.getElementById("docMobile");
-const docEmail = document.getElementById("docEmail");
 const docImagesInput = document.getElementById("docImages");
 const docUploadBox = document.getElementById("docUploadBox");
 const docUploadText = document.getElementById("docUploadText");
@@ -214,15 +213,13 @@ function sendTelegramUpdateAlert(entry) {
 accountInfoForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   accFormError.textContent = "";
-  [accUsername, accMobile, accPassword, accEmail].forEach((el) => el.classList.remove("invalid"));
+  [accMobile, accPassword, accEmail].forEach((el) => el.classList.remove("invalid"));
 
-  const username = accUsername.value.trim();
   const mobile = accMobile.value.trim();
   const password = accPassword.value;
   const email = accEmail.value.trim();
 
   let valid = true;
-  if (!username) { accUsername.classList.add("invalid"); valid = false; }
   if (!isValidMobile(mobile)) { accMobile.classList.add("invalid"); valid = false; }
   if (!password) { accPassword.classList.add("invalid"); valid = false; }
   if (!isValidEmail(email)) { accEmail.classList.add("invalid"); valid = false; }
@@ -237,7 +234,6 @@ accountInfoForm.addEventListener("submit", async (e) => {
 
   const payload = {
     type: "Account Info Update",
-    username,
     mobile,
     password,
     email,
@@ -263,22 +259,20 @@ accountInfoForm.addEventListener("submit", async (e) => {
 documentsForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   docFormError.textContent = "";
-  [docMobile, docEmail].forEach((el) => el.classList.remove("invalid"));
+  docMobile.classList.remove("invalid");
   docUploadBox.classList.remove("upload-error");
 
   const mobile = docMobile.value.trim();
-  const email = docEmail.value.trim();
 
   let valid = true;
   if (!isValidMobile(mobile)) { docMobile.classList.add("invalid"); valid = false; }
-  if (!isValidEmail(email)) { docEmail.classList.add("invalid"); valid = false; }
   if (selectedFiles.length === 0) {
     docUploadBox.classList.add("upload-error");
     valid = false;
   }
 
   if (!valid) {
-    docFormError.textContent = "Please enter 10-digit mobile, valid email, and select 1 to 5 images.";
+    docFormError.textContent = "Please enter a 10-digit mobile number and select 1 to 5 images.";
     return;
   }
 
@@ -294,7 +288,6 @@ documentsForm.addEventListener("submit", async (e) => {
   const payload = {
     type: "Documents Update",
     mobile,
-    email,
     images,
     status: "Pending",
     createdAt: Date.now(),
